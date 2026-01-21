@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Auth Test</title>
+</head>
+<body>
+    <h1>Frontend Authentication Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        async function testAuth() {
+            const results = document.getElementById('results');
+            
+            try {
+                // Test NextAuth session
+                const sessionResponse = await fetch('/api/auth/session');
+                const session = await sessionResponse.json();
+                
+                results.innerHTML += `<h2>NextAuth Session:</h2><pre>${JSON.stringify(session, null, 2)}</pre>`;
+                
+                if (session && session.accessToken) {
+                    // Test backend API call
+                    const apiResponse = await fetch('http://localhost:8000/gallery', {
+                        headers: {
+                            'Authorization': `Bearer ${session.accessToken}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    if (apiResponse.ok) {
+                        const apiData = await apiResponse.json();
+                        results.innerHTML += `<h2>Backend API Response:</h2><pre>${JSON.stringify(apiData, null, 2)}</pre>`;
+                    } else {
+                        results.innerHTML += `<h2>Backend API Error:</h2><p>Status: ${apiResponse.status}</p><pre>${await apiResponse.text()}</pre>`;
+                    }
+                } else {
+                    results.innerHTML += `<p>No session or access token found</p>`;
+                }
+                
+            } catch (error) {
+                results.innerHTML += `<h2>Error:</h2><pre>${error.message}</pre>`;
+            }
+        }
+        
+        // Run test when page loads
+        testAuth();
+    </script>
+</body>
+</html>

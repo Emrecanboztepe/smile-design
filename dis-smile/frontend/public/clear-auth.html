@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Auth Token</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: bold;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .success {
+            color: #4ade80;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Backend Güncellendi</h1>
+        <p>Backend'de güvenlik güncellemeleri yapıldı.</p>
+        <p>Lütfen oturumunuzu yenilemek için aşağıdaki butona tıklayın:</p>
+        
+        <button onclick="clearAuth()">🔄 Oturumu Yenile</button>
+        <button onclick="goToLogin()">🔐 Giriş Sayfasına Git</button>
+        
+        <div class="success" id="success">
+            ✅ Oturum temizlendi! Giriş sayfasına yönlendiriliyorsunuz...
+        </div>
+    </div>
+
+    <script>
+        function clearAuth() {
+            // Clear all auth-related items from localStorage
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('session');
+            
+            // Clear sessionStorage too
+            sessionStorage.clear();
+            
+            // Clear cookies
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+            
+            // Show success message
+            document.getElementById('success').style.display = 'block';
+            
+            // Redirect to login after 2 seconds
+            setTimeout(() => {
+                window.location.href = '/auth/signin';
+            }, 2000);
+        }
+        
+        function goToLogin() {
+            clearAuth();
+        }
+        
+        // Auto-clear on load (optional)
+        // clearAuth();
+    </script>
+</body>
+</html>

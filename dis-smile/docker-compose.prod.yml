@@ -1,0 +1,112 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: dentalux-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - dentalux-network
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db:
+    image: postgres:15-alpine
+    container_name: dentalux-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-dentalux}
+      POSTGRES_USER: ${DB_USER:-dentalux}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dentalux_secure_password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - dentalux-network
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-dentalux}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    container_name: dentalux-backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${DB_USER:-dentalux}:${DB_PASSWORD:-dentalux_secure_password}@db:5432/${DB_NAME:-dentalux}
+      REDIS_URL: redis://redis:6379/0
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      REPLICATE_API_TOKEN: ${REPLICATE_API_TOKEN}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@dentalux.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost,https://yourdomain.com}
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    networks:
+      - dentalux-network
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    container_name: dentalux-frontend
+    environment:
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      NEXT_PUBLIC_API_URL: http://backend:8000
+    depends_on:
+      - backend
+    networks:
+      - dentalux-network
+    restart: always
+
+  nginx:
+    image: nginx:alpine
+    container_name: dentalux-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - uploads:/usr/share/nginx/html/uploads:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - dentalux-network
+    restart: always
+
+volumes:
+  redis-data:
+    driver: local
+  pgdata:
+    driver: local
+  uploads:
+    driver: local
+
+networks:
+  dentalux-network:
+    driver: bridge

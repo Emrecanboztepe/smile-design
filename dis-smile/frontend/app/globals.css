@@ -1,0 +1,479 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🎨 2026 Premium Glassmorphism Design System */
+
+@layer base {
+  :root {
+    /* 🌌 Deep Space Background System */
+    --background: 0 0% 3%;
+    /* #080808 */
+    --foreground: 0 0% 98%;
+    --card: 0 0% 8%;
+    /* #141414 */
+    --card-foreground: 0 0% 98%;
+
+    /* 🏆 Pure Gold Primary System */
+    --primary: 45 100% 51%;
+    /* #FFD700 - Gold */
+    --primary-foreground: 0 0% 0%;
+
+    /* 🎨 Surface System */
+    --surface: 0 0% 10%;
+    --surface-light: 0 0% 15%;
+    --surface-lighter: 0 0% 20%;
+
+    /* 🔲 Border & Effects */
+    --border: 0 0% 15%;
+    --ring: 45 100% 51%;
+    --radius: 1.25rem;
+
+    /* Glass Effect Variables */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --glass-shadow: rgba(0, 0, 0, 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "liga" 1;
+
+    /* 🌌 Multi-layer Atmospheric Background */
+    background:
+      /* Animated gradient orbs */
+      radial-gradient(ellipse 1000px 500px at 20% 30%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 800px 400px at 80% 60%, rgba(147, 51, 234, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 600px 300px at 50% 90%, rgba(245, 158, 11, 0.05) 0%, transparent 50%),
+      /* Base gradient */
+      linear-gradient(180deg, #080808 0%, #0a0a0a 50%, #0c0c0c 100%);
+
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* 🎯 Enhanced Selection */
+  ::selection {
+    @apply bg-primary/30 text-white;
+  }
+
+  /* 🔍 Premium Focus States */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background rounded-lg;
+  }
+
+  /* 📜 Custom Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/40 rounded-full hover:bg-primary/60;
+  }
+}
+
+/* 🏆 Premium Glassmorphism Components */
+@layer components {
+
+  /* 💎 Glass Cards */
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.05] rounded-3xl shadow-xl transition-all duration-300;
+    box-shadow:
+      0 8px 32px 0 rgba(0, 0, 0, 0.37),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card:hover {
+    @apply bg-white/[0.05] border-white/[0.08] shadow-2xl scale-[1.02];
+    box-shadow:
+      0 12px 48px 0 rgba(0, 0, 0, 0.5),
+      0 0 30px -5px rgba(255, 215, 0, 0.2),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card-strong {
+    @apply bg-white/[0.05] backdrop-blur-2xl border border-white/[0.08] rounded-3xl shadow-2xl transition-all duration-300;
+    box-shadow:
+      0 12px 40px 0 rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card-strong:hover {
+    @apply bg-white/[0.07] border-white/[0.12];
+    box-shadow:
+      0 16px 56px 0 rgba(0, 0, 0, 0.5),
+      0 0 40px -8px rgba(255, 215, 0, 0.25),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* 🔥 Premium Buttons */
+  .premium-btn-primary {
+    @apply relative inline-flex items-center justify-center;
+    @apply bg-gradient-to-r from-primary via-amber-400 to-primary;
+    @apply text-black font-bold px-8 py-3 rounded-2xl;
+    @apply transition-all duration-300 ease-out;
+    @apply shadow-lg shadow-primary/30;
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+  }
+
+  .premium-btn-primary:hover {
+    @apply scale-[1.05] shadow-2xl shadow-primary/50;
+    background-position: 100% 50%;
+  }
+
+  .premium-btn-primary:active {
+    @apply scale-[0.98];
+  }
+
+  .premium-btn-secondary {
+    @apply relative inline-flex items-center justify-center;
+    @apply bg-white/[0.03] backdrop-blur-xl;
+    @apply border border-primary/30 text-primary font-semibold;
+    @apply px-8 py-3 rounded-2xl;
+    @apply transition-all duration-300;
+    @apply hover:bg-primary/10 hover:border-primary/50 hover:scale-[1.05];
+    @apply hover:shadow-lg hover:shadow-primary/20;
+  }
+
+  .premium-btn-ghost {
+    @apply text-neutral-300 hover:text-primary hover:bg-white/[0.05];
+    @apply px-4 py-2 rounded-xl transition-all duration-300;
+  }
+
+  /* ✨ Premium Inputs */
+  .premium-input {
+    @apply bg-white/[0.03] backdrop-blur-xl;
+    @apply border border-white/[0.08] text-white placeholder-neutral-500;
+    @apply rounded-2xl px-4 py-3;
+    @apply focus:ring-2 focus:ring-primary/50 focus:border-primary/50;
+    @apply transition-all duration-300;
+    @apply hover:border-white/[0.12] hover:bg-white/[0.04];
+  }
+
+  /* 🎨 Premium Text Styles */
+  .premium-gradient-text {
+    @apply bg-gradient-to-r from-primary via-amber-300 to-primary;
+    @apply bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradient-shift 3s ease-in-out infinite;
+  }
+
+  @keyframes gradient-shift {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .premium-gradient-text-subtle {
+    @apply bg-gradient-to-r from-neutral-100 via-white to-neutral-100;
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* 🧭 Premium Navigation */
+  .premium-nav-item {
+    @apply text-neutral-300 hover:text-primary;
+    @apply px-4 py-2 rounded-xl;
+    @apply transition-all duration-300;
+    @apply hover:bg-white/[0.05];
+  }
+
+  .premium-nav-item-active {
+    @apply text-primary bg-primary/10;
+    @apply border border-primary/20;
+    @apply px-4 py-2 rounded-xl backdrop-blur-xl;
+  }
+
+  /* 🏷️ Premium Badges */
+  .premium-badge {
+    @apply inline-flex items-center gap-1.5;
+    @apply px-3 py-1.5 rounded-full text-sm font-medium;
+    @apply backdrop-blur-xl transition-all duration-300;
+  }
+
+  .premium-badge-success {
+    @apply premium-badge;
+    @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/30;
+    @apply hover:bg-emerald-500/20;
+  }
+
+  .premium-badge-warning {
+    @apply premium-badge;
+    @apply bg-primary/10 text-primary border border-primary/30;
+    @apply hover:bg-primary/20;
+  }
+
+  .premium-badge-error {
+    @apply premium-badge;
+    @apply bg-red-500/10 text-red-400 border border-red-500/30;
+    @apply hover:bg-red-500/20;
+  }
+
+  /* ⚡ Loading States */
+  .premium-skeleton {
+    @apply bg-white/[0.03] animate-pulse rounded-2xl;
+  }
+
+  .premium-spinner {
+    @apply animate-spin w-6 h-6;
+    @apply border-2 border-primary/30 border-t-primary rounded-full;
+  }
+
+  /* 📏 Premium Dividers */
+  .premium-divider {
+    @apply border-t border-white/[0.08] my-8;
+  }
+}
+
+/* 🎬 Premium Animations */
+@layer utilities {
+
+  /* Blob Animation for Background Elements */
+  @keyframes blob {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+      transform: translate(20px, -30px) scale(1.1);
+    }
+
+    50% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    75% {
+      transform: translate(30px, 10px) scale(1.05);
+    }
+  }
+
+  .animate-blob {
+    animation: blob 20s ease-in-out infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* Float Animation */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Glow Animation */
+  @keyframes glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 60px rgba(255, 215, 0, 0.6);
+    }
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  /* Pulse Animation */
+  @keyframes premium-pulse {
+
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  .animate-premium-pulse {
+    animation: premium-pulse 2s ease-in-out infinite;
+  }
+
+  /* Shimmer Animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s infinite linear;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%);
+    background-size: 1000px 100%;
+  }
+
+  /* Slow Spin */
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+  }
+
+  /* Gradient Animate */
+  @keyframes gradient-x {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient-x {
+    background-size: 200% auto;
+    animation: gradient-x 3s ease infinite;
+  }
+}
+
+/* 🎯 Utility Classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .bg-grid-small {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* 📱 Responsive Enhancements */
+@media (max-width: 768px) {
+
+  .glass-card,
+  .glass-card-strong {
+    @apply rounded-2xl;
+  }
+
+  .premium-btn-primary,
+  .premium-btn-secondary {
+    @apply rounded-xl px-6 py-2.5;
+  }
+
+  body {
+    font-size: 16px;
+    /* Prevent zoom on iOS */
+  }
+}
+
+/* 🎨 Print Styles */
+@media print {
+
+  .glass-card,
+  .glass-card-strong {
+    @apply border border-neutral-300 bg-white shadow-none;
+  }
+
+  .premium-gradient-text {
+    @apply text-black;
+    -webkit-text-fill-color: unset;
+  }
+}
+
+/* ♿ Accessibility Enhancements */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 🌙 Dark Mode Refinements */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* 🔥 Performance Optimizations */
+@layer utilities {
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .will-change-opacity {
+    will-change: opacity;
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+}

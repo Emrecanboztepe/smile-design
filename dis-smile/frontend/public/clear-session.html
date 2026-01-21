@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Temizle</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #1a1a1a; 
+            color: white; 
+            padding: 50px; 
+            text-align: center; 
+        }
+        .container { 
+            max-width: 500px; 
+            margin: 0 auto; 
+            background: #2a2a2a; 
+            padding: 30px; 
+            border-radius: 10px; 
+        }
+        .spinner { 
+            border: 4px solid #333; 
+            border-top: 4px solid #f59e0b; 
+            border-radius: 50%; 
+            width: 40px; 
+            height: 40px; 
+            animation: spin 1s linear infinite; 
+            margin: 20px auto; 
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Session Temizleniyor...</h1>
+        <div class="spinner"></div>
+        <p>Eski session verileri temizleniyor...</p>
+        <p id="status">İşlem başlatılıyor...</p>
+    </div>
+    
+    <script>
+        const statusEl = document.getElementById('status');
+        
+        setTimeout(() => {
+            statusEl.textContent = "LocalStorage temizleniyor...";
+            // Tüm localStorage'ı temizle
+            localStorage.clear();
+        }, 500);
+        
+        setTimeout(() => {
+            statusEl.textContent = "SessionStorage temizleniyor...";
+            // Tüm sessionStorage'ı temizle  
+            sessionStorage.clear();
+        }, 1000);
+        
+        setTimeout(() => {
+            statusEl.textContent = "Cookie'ler temizleniyor...";
+            // Tüm cookie'leri temizle
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+        }, 1500);
+        
+        setTimeout(() => {
+            statusEl.textContent = "NextAuth session temizleniyor...";
+            // NextAuth cookie'lerini özellikle temizle
+            const authCookies = ['next-auth.session-token', 'next-auth.csrf-token', '__Secure-next-auth.session-token'];
+            authCookies.forEach(cookieName => {
+                document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+                document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=localhost;`;
+            });
+        }, 2000);
+        
+        setTimeout(() => {
+            statusEl.textContent = "Tamamlandı! Yönlendiriliyor...";
+            alert("✅ Session başarıyla temizlendi!\n\nŞimdi doğru bilgilerle login olun:\n📧 Email: admin@dentalux.com\n🔑 Password: admin123");
+            window.location.href = "/auth/signin";
+        }, 2500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Python dependencies for DENTALUX - Modern Cloud-Native Dental AI System
+# Updated for MediaPipe + Replicate Cloud AI (No Legacy Dlib)
+
+# Core FastAPI Backend
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+
+# HTTP & API
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Cloud AI Services
+replicate>=0.15.0
+
+# Modern Computer Vision (MediaPipe replaces Dlib)
+mediapipe>=0.10.8
+opencv-python>=4.8.0
+numpy>=1.24.3
+Pillow>=10.0.0
+
+# Google AI Services
+google-generativeai>=0.3.0
+
+# Optional: Deep Learning (if needed for local processing)
+# torch>=2.0.0  <-- Removed (Cloud AI used)
+# diffusers>=0.21.0  <-- Removed (Cloud AI used)
+
+# Database & ORM
+sqlalchemy>=2.0.0
+alembic>=1.12.0
+
+# Authentication & Security
+python-jose>=3.3.0
+passlib>=1.7.4
+bcrypt>=4.0.1
+
+# Installation instructions:
+# pip install -r requirements.txt
+#
+# CRITICAL: MediaPipe is required for teeth segmentation!
+# Without MediaPipe, the system will crash and no JSON response will be returned.
+#
+# No model files needed - MediaPipe handles everything automatically!

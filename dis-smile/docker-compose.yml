@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: dentalux-backend
+    ports:
+      - "8005:8000"  # Host: 8005 -> Container: 8000
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/dentalux.db:/app/dentalux.db
+    env_file:
+      - ./backend/.env
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./dentalux.db
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-change-in-production}
+      - ENVIRONMENT=production
+      - ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3005,http://localhost:8005,http://127.0.0.1:3005,http://127.0.0.1:3000
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: dentalux-frontend
+    ports:
+      - "3005:3000"  # Host: 3005 -> Container: 3000
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8005
+      - INTERNAL_API_URL=http://backend:8000
+      - NEXTAUTH_URL=http://localhost:3005
+      - NEXTAUTH_SECRET=dentalux-secret-key-2024
+    depends_on:
+      - backend
+    restart: unless-stopped

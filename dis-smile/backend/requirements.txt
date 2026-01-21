@@ -1,0 +1,63 @@
+# FastAPI and web framework dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+email-validator==2.1.0
+
+# Database dependencies
+sqlalchemy==2.0.23
+alembic==1.12.1
+psycopg2-binary==2.9.9
+asyncpg>=0.29.0
+aiosqlite>=0.19.0
+greenlet>=3.0.0
+
+# Authentication and security
+python-jose[cryptography]==3.3.0
+bcrypt==4.0.1
+passlib[bcrypt]==1.7.4
+python-decouple==3.8
+
+# Configuration management
+pydantic-settings>=2.0.0
+
+# Rate limiting
+slowapi>=0.1.9
+
+# Structured logging
+structlog>=24.0.0
+python-json-logger>=2.0.0
+
+# Error tracking
+sentry-sdk[fastapi]>=1.40.0
+
+# Testing dependencies
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-postgresql==5.0.0
+hypothesis==6.88.1
+
+# System monitoring
+psutil==5.9.6
+
+# Scheduling
+schedule==1.2.0
+
+# Model download dependencies
+requests==2.31.0
+tqdm==4.66.1
+
+# AI Services
+replicate>=0.15.0
+google-generativeai>=0.3.0
+
+# AI Processing dependencies (API-based, lightweight)
+opencv-python>=4.8.0
+mediapipe>=0.10.8
+pillow>=10.0.0
+numpy>=1.24.0
+numpy>=1.24.0
+
+# Development dependencies
+black==23.11.0
+isort==5.12.0
